@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stadt, Land, Fluss</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="toast" class="toast"></div>
+
+<!-- HOME -->
+<section id="screen-home" class="screen active">
+  <div class="home-wrap">
+    <h1 class="logo">Stadt<span class="dot">•</span>Land<span class="dot">•</span>Fluss</h1>
+    <p class="subtitle">Das Multiplayer-Wortspiel</p>
+    <div class="home-buttons">
+      <button id="btn-create" class="btn btn-green btn-xl">Server erstellen</button>
+      <button id="btn-join" class="btn btn-blue btn-xl">Server beitreten</button>
+    </div>
+  </div>
+</section>
+
+<!-- JOIN: ENTER CODE -->
+<section id="screen-join-code" class="screen">
+  <div class="card narrow-card">
+    <h2>Server beitreten</h2>
+    <p class="hint">Gib den 6-stelligen Code ein</p>
+    <input id="input-code" class="code-input" maxlength="6" placeholder="ABC123" autocomplete="off">
+    <div class="row-buttons">
+      <button class="btn btn-ghost" data-back="screen-home">Zurück</button>
+      <button id="btn-code-next" class="btn btn-blue">Weiter</button>
+    </div>
+  </div>
+</section>
+
+<!-- PROFILE (create or join) -->
+<section id="screen-profile" class="screen">
+  <div class="card narrow-card">
+    <h2 id="profile-title">Dein Profil</h2>
+    <div class="avatar-preview">
+      <div id="avatar-circle" class="avatar-circle">?</div>
+    </div>
+    <input id="input-name" class="text-input" maxlength="20" placeholder="Dein Name" autocomplete="off">
+    <p class="hint">Wähle eine Farbe</p>
+    <div id="color-swatches" class="color-swatches"></div>
+    <div class="row-buttons">
+      <button class="btn btn-ghost" id="btn-profile-back">Zurück</button>
+      <button id="btn-profile-submit" class="btn btn-green">Los geht's</button>
+    </div>
+  </div>
+</section>
+
+<!-- LOBBY -->
+<section id="screen-lobby" class="screen">
+  <div class="lobby-top">
+    <span class="lobby-label">Raum-Code</span>
+    <span id="lobby-code" class="lobby-code">------</span>
+  </div>
+  <div class="lobby-body">
+    <div class="lobby-col lobby-left">
+      <h3>Kategorien</h3>
+      <div id="category-list" class="category-list"></div>
+      <div id="category-add-form" class="category-add-form">
+        <input id="cat-name-input" class="text-input small" placeholder="Kategorie" maxlength="24">
+        <button id="btn-add-category" class="btn btn-blue small">+ Hinzufügen</button>
+      </div>
+      <p id="category-max-hint" class="hint hidden">Maximal 6 Kategorien erreicht.</p>
+      <p id="category-readonly-hint" class="hint hidden">Der Host stellt die Kategorien zusammen.</p>
+    </div>
+    <div class="lobby-col lobby-right">
+      <h3>Spieler</h3>
+      <div id="player-list" class="player-list"></div>
+    </div>
+  </div>
+  <div class="lobby-bottom">
+    <p id="lobby-wait-hint" class="hint hidden">Warte auf den Host, um das Spiel zu starten…</p>
+    <p id="lobby-min-hint" class="hint hidden">Mindestens 2 Spieler werden benötigt.</p>
+    <button id="btn-start-game" class="btn btn-green btn-xl hidden">Spiel starten</button>
+  </div>
+</section>
+
+<!-- COUNTDOWN -->
+<section id="screen-countdown" class="screen">
+  <div class="fullscreen-center">
+    <p class="round-indicator" id="countdown-round"></p>
+    <div id="countdown-number" class="countdown-number">3</div>
+  </div>
+</section>
+
+<!-- LETTER REVEAL -->
+<section id="screen-letter" class="screen">
+  <div class="fullscreen-center">
+    <p class="round-indicator" id="letter-round"></p>
+    <div id="letter-display" class="letter-display">A</div>
+  </div>
+</section>
+
+<!-- GAME INPUT -->
+<section id="screen-game" class="screen">
+  <div class="game-top">
+    <div class="game-letter-badge">
+      <span class="tiny-label">Buchstabe</span>
+      <span id="game-letter" class="game-letter">A</span>
+    </div>
+    <div class="timer-wrap">
+      <div class="timer-bar-bg"><div id="timer-bar" class="timer-bar"></div></div>
+      <span id="timer-text" class="timer-text">60s</span>
+    </div>
+    <span id="game-round" class="round-indicator small"></span>
+  </div>
+  <div id="game-categories" class="game-categories"></div>
+  <div class="game-bottom">
+    <button id="btn-finish-round" class="btn btn-green btn-xl">Fertig</button>
+  </div>
+</section>
+
+<!-- RESULTS (private) -->
+<section id="screen-results" class="screen">
+  <div class="card">
+    <h2>Deine Ergebnisse</h2>
+    <p class="round-indicator" id="results-round"></p>
+    <div id="results-list" class="results-list"></div>
+    <div class="results-totals">
+      <span>Runde: <strong id="results-round-total">0</strong> Punkte</span>
+      <span>Gesamt: <strong id="results-game-total">0</strong> Punkte</span>
+    </div>
+    <p class="hint">Nächste Runde startet gleich…</p>
+  </div>
+</section>
+
+<!-- RANKING -->
+<section id="screen-ranking" class="screen">
+  <div class="card">
+    <h2>Endstand</h2>
+    <div id="ranking-list" class="ranking-list"></div>
+    <div class="ranking-bottom">
+      <button id="btn-leave" class="btn btn-red">Verlassen</button>
+    </div>
+  </div>
+</section>
+
+<script src="client.js"></script>
+</body>
+</html>
